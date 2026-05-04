@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | TRUE BEAUTY</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .product-detail-section {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .product-detail-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .product-detail-info h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .product-detail-price {
+            font-size: 1.8rem;
+            color: var(--accent-pink);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .product-detail-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .shades-selector {
+            margin-bottom: 30px;
+        }
+        
+        .shades-selector h4 {
+            margin-bottom: 10px;
+            font-family: var(--font-body);
+        }
+        
+        .shades-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .shade-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .shade-btn.active, .shade-btn:hover {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+        
+        #qty-input {
+            width: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            border: none;
+            outline: none;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .add-to-cart-large {
+            flex-grow: 1;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .wishlist-large {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .wishlist-large:hover, .wishlist-large.active {
+            color: var(--accent-pink);
+            border-color: var(--accent-pink);
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-kiss-wink-heart"></i> TRUE BEAUTY
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+                <a href="cart.html" aria-label="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay">
+        <div class="search-close"><i class="fas fa-times"></i></div>
+        <form class="search-form" onsubmit="event.preventDefault();">
+            <input type="text" id="search-input" placeholder="Search for products...">
+        </form>
+    </div>
+
+    <!-- Product Details -->
+    <div class="container">
+        <div class="product-detail-section" id="product-detail-container">
+            <!-- Content will be injected here via JS -->
+            <p style="text-align:center; grid-column: span 2;">Loading product details...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>TRUE BEAUTY</h3>
+                    <p>Empowering self-expression through premium, carefully crafted makeup products.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <div class="footer-links">
+                        <a href="shop.html?category=Lipsticks">Lipsticks</a>
+                        <a href="shop.html?category=Eyeshadow Palettes">Eyeshadows</a>
+                        <a href="shop.html?category=Blushes">Blushes</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Help</h3>
+                    <div class="footer-links">
+                        <a href="#">Track Order</a>
+                        <a href="#">Shipping & Returns</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRUE BEAUTY. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            
+            const product = products.find(p => p.id === productId);
+            const container = document.getElementById('product-detail-container');
+            
+            if (!product) {
+                container.innerHTML = `<h2 style="text-align:center; grid-column:span 2;">Product not found. <a href="shop.html" style="color:var(--accent-pink)">Return to Shop</a></h2>`;
+                return;
+            }
+            
+            document.title = `${product.name} | TRUE BEAUTY`;
+            
+            const isWishlisted = wishlist.some(item => item.id === product.id);
+            
+            let shadesHTML = '';
+            if (product.shades && product.shades.length > 0) {
+                shadesHTML = `
+                    <div class="shades-selector">
+                        <h4>Available Shades:</h4>
+                        <div class="shades-container">
+                            ${product.shades.map((shade, i) => `<button class="shade-btn ${i === 0 ? 'active' : ''}">${shade}</button>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = `
+                <div class="product-detail-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-detail-info">
+                    <div style="color: var(--secondary-pink); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 10px;">${product.category}</div>
+                    <h1>${product.name}</h1>
+                    <div class="product-detail-price">$${product.price.toFixed(2)}</div>
+                    <p class="product-detail-desc">${product.description}</p>
+                    
+                    ${shadesHTML}
+                    
+                    <div class="quantity-selector">
+                        <h4>Quantity:</h4>
+                        <button class="quantity-btn" id="decrease-qty">-</button>
+                        <input type="text" id="qty-input" value="1" readonly>
+                        <button class="quantity-btn" id="increase-qty">+</button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn add-to-cart-large" id="add-to-cart-btn">Add to Cart - $${product.price.toFixed(2)}</button>
+                        <button class="wishlist-large ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${product.id}); this.classList.toggle('active')" title="Wishlist">
+                            <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <h4>Usage & Reviews</h4>
+                        <p style="color: var(--text-light); margin-top: 10px;">
+                            <strong>How to use:</strong> Apply directly or with a suitable brush for best results.<br><br>
+                            <strong>Reviews:</strong> ⭐️⭐️⭐️⭐️⭐️ (4.9/5 based on 120 reviews)
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            // Setup interactive elements
+            const decreaseBtn = document.getElementById('decrease-qty');
+            const increaseBtn = document.getElementById('increase-qty');
+            const qtyInput = document.getElementById('qty-input');
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            const shadeBtns = document.querySelectorAll('.shade-btn');
+            
+            let qty = 1;
+            
+            decreaseBtn.addEventListener('click', () => {
+                if (qty > 1) {
+                    qty--;
+                    qtyInput.value = qty;
+                    addToCartBtn.textContent = `Add to Cart - $${(product.price * qty).toFixed(2)}`;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', () => {
+                qty++;
+                qtyInput.value = qty;
+                addToCartBtn.textContent = `Add to Cart - $${(product.price * qty).toFixed(2)}`;
+            });
+            
+            shadeBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    shadeBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                });
+            });
+            
+            addToCartBtn.addEventListener('click', () => {
+                // Add specific quantity
+                let selectedShade = '';
+                const activeShadeBtn = document.querySelector('.shade-btn.active');
+                if (activeShadeBtn) selectedShade = activeShadeBtn.textContent;
+                
+                const existingItem = cart.find(item => item.id === product.id && item.selectedShade === selectedShade);
+                
+                if (existingItem) {
+                    existingItem.quantity += qty;
+                } else {
+                    cart.push({ ...product, quantity: qty, selectedShade: selectedShade });
+                }
+                
+                localStorage.setItem('tb_cart', JSON.stringify(cart));
+                updateBadges();
+                alert(`${qty} x ${product.name} added to cart!`);
+            });
+        });
+    </script>
+</body>
+</html>

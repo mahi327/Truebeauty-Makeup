@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | TRUE BEAUTY</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, var(--primary-pink), var(--white));
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            color: var(--accent-pink);
+            margin-bottom: 20px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 60px 0;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .about-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .values-section {
+            padding: 60px 0;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .value-card i {
+            font-size: 3rem;
+            color: var(--secondary-pink);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-kiss-wink-heart"></i> TRUE BEAUTY
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html" class="active">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+                <a href="cart.html" aria-label="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay">
+        <div class="search-close"><i class="fas fa-times"></i></div>
+        <form class="search-form" onsubmit="event.preventDefault();">
+            <input type="text" id="search-input" placeholder="Search for products...">
+        </form>
+    </div>
+
+    <!-- About Content -->
+    <div class="about-hero">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto; color: var(--text-dark);">
+                Celebrating your uniqueness, empowering your confidence, and redefining beauty on your terms.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="img_25_1.jpeg" alt="True Beauty Story">
+            </div>
+            <div class="about-text">
+                <h2>The Essence of True Beauty</h2>
+                <p>Founded in 2026, TRUE BEAUTY started with a simple belief: makeup should enhance, not hide. We believe that true beauty radiates from confidence, self-love, and authenticity.</p>
+                <p>Our formulas are crafted with the highest quality, skin-loving ingredients to ensure you not only look glamorous but feel comfortable all day long. From our intensely pigmented lipsticks to our flawless blending brushes, every product is designed with you in mind.</p>
+                <p>Join us in celebrating the beauty that is uniquely yours.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="values-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem;">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Cruelty-Free</h3>
+                    <p>We love animals. None of our products or ingredients are ever tested on animals.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Inclusivity</h3>
+                    <p>Beauty knows no bounds. Our shades are designed to complement every skin tone beautifully.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Quality Focused</h3>
+                    <p>We source premium ingredients to create luxurious formulas that deliver exceptional results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>TRUE BEAUTY</h3>
+                    <p>Empowering self-expression through premium, carefully crafted makeup products.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRUE BEAUTY. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
